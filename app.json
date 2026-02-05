@@ -16,8 +16,7 @@
     "updates": {
       "enabled": true,
       "checkAutomatically": "ON_LOAD",
-      "fallbackToCacheTimeout": 0,
-      "url": "https://u.expo.dev/b998437a-a10b-49c5-8e51-020efdc57111"
+      "fallbackToCacheTimeout": 0
     },
     "ios": {
       "supportsTablet": true,
@@ -42,7 +41,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "b998437a-a10b-49c5-8e51-020efdc57111"
+        "projectId": "d0f200cd-7947-43fd-87e7-c6783de77607"
       }
     },
     "owner": "shivam92388",
