@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "SumiFX",
-    "slug": "sumifx",
+    "name": "SuimFX",
+    "slug": "suimfx",
     "version": "1.0.0",
     "runtimeVersion": "1.0.0",
     "orientation": "portrait",
@@ -41,7 +41,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "d0f200cd-7947-43fd-87e7-c6783de77607"
+        "projectId": "f0f89a17-43a6-4b00-9d2a-76cc543c0abf"
       }
     },
     "owner": "shivam92388",

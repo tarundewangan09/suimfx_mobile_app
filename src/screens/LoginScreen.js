@@ -126,7 +126,7 @@ const LoginScreen = ({ navigation }) => {
             style={styles.logoImage}
             resizeMode="contain"
           />
-          <Text style={styles.brandName}>SumiFX</Text>
+          <Text style={styles.brandName}>SuimFX</Text>
         </View>
 
         {/* Tab Switcher */}
