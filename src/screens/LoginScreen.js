@@ -122,7 +122,7 @@ const LoginScreen = ({ navigation }) => {
         {/* Logo */}
         <View style={styles.logoContainer}>
           <Image 
-            source={require('../../assets/suimfxLogo.png')} 
+            source={require('../../assets/SuimFX.png')} 
             style={styles.logoImage}
             resizeMode="contain"
           />
@@ -234,9 +234,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   logoImage: {
-    width: 80,
+    width: 200,
     height: 80,
-    borderRadius: 16,
+    borderRadius: 8,
   },
   logoText: {
     color: '#000',

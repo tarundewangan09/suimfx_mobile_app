@@ -802,22 +802,59 @@ const AccountsScreen = ({ navigation, route }) => {
                   </View>
                 </View>
 
-                {/* Action Buttons */}
+                {/* Action Buttons - Show Reset for demo, Deposit/Withdraw for live */}
                 <View style={styles.actionButtons}>
-                  <TouchableOpacity 
-                    style={[styles.depositBtn, { backgroundColor: colors.accent }]}
-                    onPress={() => handleDeposit(account)}
-                  >
-                    <Ionicons name="arrow-down-circle-outline" size={18} color="#000" />
-                    <Text style={styles.depositBtnText}>Deposit</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity 
-                    style={[styles.withdrawBtn, { backgroundColor: colors.bgSecondary, borderColor: colors.border }]}
-                    onPress={() => handleWithdraw(account)}
-                  >
-                    <Ionicons name="arrow-up-circle-outline" size={18} color={colors.textPrimary} />
-                    <Text style={[styles.withdrawBtnText, { color: colors.textPrimary }]}>Withdraw</Text>
-                  </TouchableOpacity>
+                  {account.isDemo || account.accountTypeId?.isDemo ? (
+                    <TouchableOpacity 
+                      style={[styles.depositBtn, { backgroundColor: '#eab308', flex: 1 }]}
+                      onPress={() => {
+                        Alert.alert(
+                          'Reset Demo Account',
+                          'Are you sure you want to reset this demo account? All open trades will be closed and balance will be reset.',
+                          [
+                            { text: 'Cancel', style: 'cancel' },
+                            { text: 'Reset', style: 'destructive', onPress: async () => {
+                              try {
+                                const res = await fetch(`${API_URL}/trading-accounts/${account._id}/reset-demo`, {
+                                  method: 'POST',
+                                  headers: { 'Content-Type': 'application/json' }
+                                });
+                                const data = await res.json();
+                                if (data.success) {
+                                  Alert.alert('Success', data.message || 'Demo account reset successfully!');
+                                  fetchAccounts();
+                                } else {
+                                  Alert.alert('Error', data.message || 'Failed to reset demo account');
+                                }
+                              } catch (error) {
+                                Alert.alert('Error', 'Error resetting demo account');
+                              }
+                            }}
+                          ]
+                        );
+                      }}
+                    >
+                      <Ionicons name="refresh-outline" size={18} color="#000" />
+                      <Text style={styles.depositBtnText}>Reset</Text>
+                    </TouchableOpacity>
+                  ) : (
+                    <>
+                      <TouchableOpacity 
+                        style={[styles.depositBtn, { backgroundColor: colors.accent }]}
+                        onPress={() => handleDeposit(account)}
+                      >
+                        <Ionicons name="arrow-down-circle-outline" size={18} color="#000" />
+                        <Text style={styles.depositBtnText}>Deposit</Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity 
+                        style={[styles.withdrawBtn, { backgroundColor: colors.bgSecondary, borderColor: colors.border }]}
+                        onPress={() => handleWithdraw(account)}
+                      >
+                        <Ionicons name="arrow-up-circle-outline" size={18} color={colors.textPrimary} />
+                        <Text style={[styles.withdrawBtnText, { color: colors.textPrimary }]}>Withdraw</Text>
+                      </TouchableOpacity>
+                    </>
+                  )}
                 </View>
 
                 {/* Trade Button */}

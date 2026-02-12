@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "runtimeVersion": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/sumifx-icon.png",
+    "icon": "./assets/suimfx-icon.png",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
@@ -26,15 +26,15 @@
           "NSAllowsLocalNetworking": true
         }
       },
-      "bundleIdentifier": "com.sumifx.app"
+      "bundleIdentifier": "com.suimfx.app"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/sumifx-icon.png",
+        "foregroundImage": "./assets/suimfx-icon.png",
         "backgroundColor": "#FFFFFF"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.sumifx.app"
+      "package": "com.suimfx.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
